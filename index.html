@@ -791,7 +791,8 @@ body:not(.has-progress) .progress { display: none; }
     <h1 id="hero-title">Test the design <em>before</em> you build it.</h1>
     <p class="lead">Flow and heat-transfer simulation for engineers. Full CFD simulation in one window.</p>
     <div class="actions">
-      <a class="btn btn-light" href="#demo">Request the free demo <span class="arr">→</span></a>
+      <a class="btn btn-light" data-price="pri_01m93pf9w4v67bc4xwqdm3tm1r" style="cursor:pointer">Buy a licence — $149/yr</a>
+      <a class="btn btn-ghost" href="#demo">Request the free demo <span class="arr">→</span></a>
       <a class="btn btn-ghost" href="#tutorials/channel-flow">Get started</a>
     </div>
   </div>
@@ -1534,6 +1535,25 @@ var ASSETS = {"assets/img/screen-3d-results.jpg": "data:image/webp;base64,UklGRk
   }
 })();
 
+</script>
+
+<!-- Paddle checkout -->
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>
+(function(){
+  function start(){
+    if(!window.Paddle){ setTimeout(start,200); return; }
+    try { Paddle.Initialize({ token: "live_27a8088cf21cd6110e74574b178" }); } catch(e){}
+    document.addEventListener("click", function(e){
+      var el = e.target.closest ? e.target.closest("[data-price]") : null;
+      if(!el) return;
+      e.preventDefault();
+      Paddle.Checkout.open({ items: [{ priceId: el.getAttribute("data-price"), quantity: 1 }] });
+    });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
 </script>
 </body>
 </html>
